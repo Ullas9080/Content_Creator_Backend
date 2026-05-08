@@ -9,12 +9,14 @@ export class GoogleStrategy extends PassportStrategy(Strategy, 'google') {
     super({
       clientID: configService.get<string>('CLIENT_ID') as string,
       clientSecret: configService.get<string>('CLIENT_SECRET') as string,
-      callbackURL: configService.get<string>('GOOGLE_CALLBACK_URL') as string,
+      callbackURL:
+        (configService.get<string>('GOOGLE_CALLBACK_URL') as string) ||
+        'http://localhost:5000/auth/google/callback',
       scope: [
         'email',
         'profile',
         'https://www.googleapis.com/auth/youtube.readonly',
-        'https://www.googleapis.com/auth/youtube.force-ssl',
+        'https://www.googleapis.com/auth/yt-analytics.readonly',
       ],
     });
   }

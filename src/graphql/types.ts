@@ -224,3 +224,54 @@ export class DashboardStatsType {
   @Field()
   avgEngagement: string;
 }
+
+@ObjectType()
+export class YoutubeVideoType {
+  @Field()
+  videoId: string;
+
+  @Field()
+  title: string;
+
+  @Field({ nullable: true })
+  thumbnail?: string;
+
+  @Field({ nullable: true })
+  publishedAt?: string;
+
+  @Field()
+  views: string;
+
+  @Field()
+  likes: string;
+
+  @Field()
+  comments: string;
+
+  @Field({ nullable: true })
+  duration?: string;
+}
+
+@ObjectType()
+export class YoutubeChannelType {
+  @Field()
+  channelName: string;
+
+  @Field()
+  channelId: string;
+
+  @Field()
+  subscriberCount: string;
+
+  @Field()
+  viewCount: string;
+
+  @Field()
+  videoCount: string;
+
+  @Field({ nullable: true })
+  thumbnail?: string;
+
+  @Field({ nullable: true })
+  description?: string;
+}

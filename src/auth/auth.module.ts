@@ -9,15 +9,22 @@ import { AuthService } from './auth.service';
 import { GoogleStrategy } from './google.strategy';
 import { JwtStrategy } from './jwt.strategy';
 import { User } from '../schemas/user.schema';
+import { SocialMedia } from '../schemas/social-media.schema';
+import { AnalyticsModule } from '../analytics/analytics.module';
 
 @Module({
   imports: [
     PassportModule,
-    TypeOrmModule.forFeature([User]),
-    JwtModule.register({
-      secret: process.env.JWT_SECRET || 'fanovix_secret',
-      signOptions: { expiresIn: '7d' },
+    TypeOrmModule.forFeature([User, SocialMedia]),
+    JwtModule.registerAsync({
+      imports: [ConfigModule],
+      inject: [ConfigService],
+      useFactory: async (configService: ConfigService) => ({
+        secret: configService.get<string>('JWT_SECRET') || 'fanovix_secret',
+        signOptions: { expiresIn: '7d' },
+      }),
     }),
+    AnalyticsModule,
   ],
   controllers: [AuthController],
   providers: [AuthService, GoogleStrategy, JwtStrategy],

@@ -6,10 +6,21 @@ import { ConfigService } from '@nestjs/config';
 @Injectable()
 export class JwtStrategy extends PassportStrategy(Strategy, 'jwt') {
   constructor(private configService: ConfigService) {
+    const cookieExtractor = (req: any): string | null => {
+      if (!req?.headers?.cookie) return null;
+      const chunks = String(req.headers.cookie).split(';');
+      const tokenCookie = chunks.find((c) => c.trim().startsWith('access_token='));
+      if (!tokenCookie) return null;
+      return decodeURIComponent(tokenCookie.split('=').slice(1).join('='));
+    };
+
     super({
-      jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
+      jwtFromRequest: ExtractJwt.fromExtractors([
+        ExtractJwt.fromAuthHeaderAsBearerToken(),
+        cookieExtractor,
+      ]),
       ignoreExpiration: false,
-      secretOrKey: (configService.get<string>('JWT_SECRET') as string),
+      secretOrKey: configService.get<string>('JWT_SECRET') || 'fanovix_secret',
     });
   }
 

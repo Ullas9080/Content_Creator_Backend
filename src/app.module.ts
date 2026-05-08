@@ -13,6 +13,7 @@ import { AiIdeasModule } from './ai-ideas/ai-ideas.module';
 import { RevenueModule } from './revenue/revenue.module';
 import { FansModule } from './fans/fans.module';
 import { DealsModule } from './deals/deals.module';
+import { TranscriptionModule } from './transcription/transcription.module';
 
 // Seed services
 import { AiIdeasService } from './ai-ideas/ai-ideas.service';
@@ -82,6 +83,7 @@ import { AnalyticsService } from './analytics/analytics.service';
     RevenueModule,
     FansModule,
     DealsModule,
+    TranscriptionModule,
   ],
 
   controllers: [AppController],
